@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un detalle para ti 🌻</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+<button id="startBtn">abre esto 💛</button>
+</div>
+
+<div class="scene" id="scene">
+
+<div class="bouquet" id="bouquet">
+
+<span class="flower f1">🌻</span>
+<span class="flower f2">🌻</span>
+<span class="flower f3">🌻</span>
+<span class="flower f4">🌻</span>
+<span class="flower f5">🌻</span>
+<span class="flower f6">🌻</span>
+<span class="flower f7">🌻</span>
+
+</div>
+
+<h1 class="message">
+Para la mejor,<br>
+porque mereces esto y más 💛
+</h1>
+
+</div>
+
+<div class="petals"></div>
+
+<script>
+
+const startBtn = document.getElementById("startBtn");
+const intro = document.getElementById("intro");
+const scene = document.getElementById("scene");
+const petalsContainer = document.querySelector(".petals");
+
+startBtn.onclick = () => {
+
+intro.style.display="none";
+scene.style.display="flex";
+
+setInterval(createPetal,250);
+
+}
+
+function createPetal(){
+
+const petal=document.createElement("div");
+
+petal.classList.add("petal");
+
+petal.innerHTML="🌼";
+
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(3+Math.random()*3)+"s";
+petal.style.fontSize=(10+Math.random()*20)+"px";
+
+petalsContainer.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},6000)
+
+}
+
+</script>
+
+</body>
+</html>
